@@ -89,6 +89,22 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
 });
 
+chrome.commands.onCommand.addListener(async (command, tab) => {
+    if (!tab?.id) {
+        return;
+    }
+
+    try {
+        if (command === 'pause-resume-drip') {
+            await handlePauseToggle(tab.id);
+        } else if (command === 'stop-drip') {
+            await handleStopCurrent(tab.id);
+        }
+    } catch (error) {
+        console.error('[WriterDrip] Keyboard shortcut failed.', error);
+    }
+});
+
 chrome.alarms.onAlarm.addListener((alarm) => {
     if (alarm.name !== HEALTH_ALARM) {
         return;

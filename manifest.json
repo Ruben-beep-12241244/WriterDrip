@@ -16,6 +16,19 @@
     "background": {
         "service_worker": "background.js"
     },
+    "commands": {
+        "_execute_action": {
+            "suggested_key": { "default": "Alt+Shift+U" }
+        },
+        "pause-resume-drip": {
+            "suggested_key": { "default": "Alt+Shift+J" },
+            "description": "Pause or resume the drip in the current tab"
+        },
+        "stop-drip": {
+            "suggested_key": { "default": "Alt+Shift+K" },
+            "description": "Stop the drip in the current tab"
+        }
+    },
     "action": {
         "default_popup": "popup.html",
         "default_title": "WriterDrip",
