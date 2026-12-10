@@ -1356,6 +1356,7 @@ function createBackgroundSandbox() {
                 return { name: 'WriterDrip', version: '1.0.3', manifest_version: 3 };
             }
         },
+        commands: { onCommand: { addListener() { } } },
         alarms: {
             onAlarm: { addListener() { } },
             async get() { return null; },
